@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<body>
+<div th:fragment="menu">
+    <nav style="background: #0A2E32; padding: 12px 20px; text-align: center; border-bottom: 2px solid #F4D03F;">
+        <a th:href="@{/}" style="color: #E8E6E3; margin: 0 18px; text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; transition: 0.3s;">🏠 ACCUEIL</a>
+        <a th:href="@{/biens}" style="color: #E8E6E3; margin: 0 18px; text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; transition: 0.3s;">🏢 BIENS</a>
+        <a th:href="@{/locataires}" style="color: #E8E6E3; margin: 0 18px; text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; transition: 0.3s;">👥 LOCATAIRES</a>
+        <a th:href="@{/baux}" style="color: #E8E6E3; margin: 0 18px; text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; transition: 0.3s;">📋 CONTRATS</a>
+        <a th:href="@{/stats}" style="color: #E8E6E3; margin: 0 18px; text-decoration: none; font-weight: 500; padding: 8px 0; display: inline-block; transition: 0.3s;">📈 STATISTIQUES</a>
+    </nav>
+</div>
+</body>
+</html>

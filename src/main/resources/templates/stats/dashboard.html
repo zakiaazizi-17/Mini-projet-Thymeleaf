@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; }
+        .container { width: 88%; margin: 35px auto; }
+        h2 { text-align: center; color: #1e3a8a; margin-bottom: 30px; }
+        .stats-grid { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 30px; }
+        .card { background: white; width: 260px; padding: 25px; text-align: center; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+        .card h3 { color: #2563eb; margin-bottom: 12px; }
+        .card p { font-size: 30px; font-weight: bold; margin: 0; color: #111827; }
+        .card-big { width: 320px; }
+        .filter-box { background: white; padding: 16px; border-radius: 12px; margin: 20px auto; width: fit-content; box-shadow: 0 3px 10px rgba(0,0,0,0.06); text-align: center; }
+        .filter-box input, .filter-box select, .filter-box button { padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; margin: 0 5px; }
+        .filter-box button { background: #2563eb; color: white; border: none; cursor: pointer; }
+        .filter-box button:hover { background: #1d4ed8; }
+        .back-link { display: block; text-align: center; margin-top: 28px; text-decoration: none; color: #1e3a8a; font-weight: bold; }
+        .taux { font-size: 36px; color: #10b981; }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <h2>Tableau de bord - Statistiques immobilières</h2>
+
+    <div class="stats-grid">
+        <div class="card">
+            <h3>🏢 Taux d'occupation</h3>
+            <p class="taux" th:text="${#numbers.formatDecimal(tauxOccupation, 1, 'COMMA', 1, 'POINT')} + '%'"></p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Total des biens</h3>
+            <p th:text="${nbBiensTotaux}"></p>
+        </div>
+
+        <div class="card">
+            <h3>✅ Biens disponibles</h3>
+            <p th:text="${nbBiensDisponibles}"></p>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Biens loués</h3>
+            <p th:text="${nbBiensLoues}"></p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="card card-big">
+            <h3>💰 Loyers perçus</h3>
+            <div class="filter-box" style="margin: 10px auto; width: 100%;">
+                <form th:action="@{/stats}" method="get" style="display: flex; gap: 10px; justify-content: center;">
+                    <input type="number" name="annee" placeholder="Année" th:value="${annee}" style="width: 80px;">
+                    <select name="trimestre">
+                        <option value="1" th:selected="${trimestre == 1}">T1 (Jan-Mar)</option>
+                        <option value="2" th:selected="${trimestre == 2}">T2 (Avr-Juin)</option>
+                        <option value="3" th:selected="${trimestre == 3}">T3 (Juil-Sep)</option>
+                        <option value="4" th:selected="${trimestre == 4}">T4 (Oct-Déc)</option>
+                    </select>
+                    <button type="submit">Calculer</button>
+                </form>
+            </div>
+            <p th:text="${#numbers.formatDecimal(loyersTrimestre, 0, 'COMMA', 2, 'POINT')} + ' €'"></p>
+            <p style="font-size: 14px; margin-top: 10px;">pour le <span th:text="${trimestre}"></span>e trimestre <span th:text="${annee}"></span></p>
+        </div>
+    </div>
+
+    <a class="back-link" th:href="@{/}">← Retour à l'accueil</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

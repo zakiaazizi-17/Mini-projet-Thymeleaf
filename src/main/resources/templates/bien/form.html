@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Bien</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+
+        .container {
+            width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <h2 th:text="${bien.id == null} ? '➕ Ajouter un bien' : '✏️ Modifier le bien'"></h2>
+
+    <form th:action="@{/biens/save}" th:object="${bien}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="reference">Référence *</label>
+        <input id="reference" type="text" th:field="*{reference}" required placeholder="Ex: APP-001">
+
+        <label for="ville">Ville *</label>
+        <input id="ville" type="text" th:field="*{ville}" required placeholder="Ex: Casablanca">
+
+        <label for="type">Type *</label>
+        <input id="type" type="text" th:field="*{type}" required placeholder="Appartement, Maison, Local commercial...">
+
+        <label for="loyerMensuel">Loyer mensuel (€) *</label>
+        <input id="loyerMensuel" type="number" step="0.01" th:field="*{loyerMensuel}" required>
+
+        <label for="disponible">Disponibilité *</label>
+        <select id="disponible" th:field="*{disponible}">
+            <option th:value="true">✅ Disponible</option>
+            <option th:value="false">🔒 Loué</option>
+        </select>
+
+        <button type="submit">💾 Enregistrer</button>
+    </form>
+
+    <a class="back-link" th:href="@{/biens}">← Retour à la liste</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

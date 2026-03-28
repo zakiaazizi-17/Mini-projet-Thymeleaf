@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - Gestion Immobilière</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: #F5F3EF;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #F4D03F 0%, #E67E22 100%);
+            border-radius: 20px;
+            padding: 45px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h2 {
+            color: #0A2E32;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: #1A3F44;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-bottom: 4px solid #F4D03F;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #0B3B3F;
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #5D6D6E;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            display: inline-block;
+            background: #1D7A6E;
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .card-btn:hover {
+            background: #0B3B3F;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <div class="hero">
+        <h2>🏆 Gérez votre patrimoine en toute simplicité</h2>
+        <p>Une plateforme complète pour optimiser votre activité locative</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">🏘️</div>
+            <h3>Biens</h3>
+            <p>Gestion complète de votre parc immobilier (appartements, maisons, locaux)</p>
+            <a class="card-btn" th:href="@{/biens}">Accéder →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍👩‍👧‍👦</div>
+            <h3>Locataires</h3>
+            <p>Suivi des informations et documents des occupants</p>
+            <a class="card-btn" th:href="@{/locataires}">Accéder →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📑</div>
+            <h3>Contrats</h3>
+            <p>Gestion des baux, dépôts de garantie et échéances</p>
+            <a class="card-btn" th:href="@{/baux}">Accéder →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Analyses</h3>
+            <p>Statistiques et indicateurs de performance</p>
+            <a class="card-btn" th:href="@{/stats}">Accéder →</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

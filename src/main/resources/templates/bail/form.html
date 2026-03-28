@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Bail</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; }
+        .container { width: 560px; margin: 35px auto; background: white; padding: 30px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+        h2 { text-align: center; color: #1e3a8a; margin-bottom: 25px; }
+        label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: bold; }
+        input, select { width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; margin-top: 22px; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .back-link { display: block; text-align: center; margin-top: 16px; text-decoration: none; color: #1e3a8a; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <h2 th:text="${bail.id == null} ? 'Ajouter un bail' : 'Modifier un bail'"></h2>
+
+    <form th:action="@{/baux/save}" th:object="${bail}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="bienId">Bien</label>
+        <select id="bienId" name="bienId" required>
+            <option value="">-- Choisir un bien --</option>
+            <option th:each="bien : ${biens}"
+                    th:value="${bien.id}"
+                    th:text="${bien.reference + ' - ' + bien.ville + ' (' + bien.type + ') - ' + bien.loyerMensuel + ' €/mois'}"
+                    th:selected="${bail.bien != null and bail.bien.id == bien.id}">
+            </option>
+        </select>
+
+        <label for="locataireId">Locataire</label>
+        <select id="locataireId" name="locataireId" required>
+            <option value="">-- Choisir un locataire --</option>
+            <option th:each="locataire : ${locataires}"
+                    th:value="${locataire.id}"
+                    th:text="${locataire.nom + ' - ' + locataire.cin}"
+                    th:selected="${bail.locataire != null and bail.locataire.id == locataire.id}">
+            </option>
+        </select>
+
+        <label for="dateDebut">Date de début</label>
+        <input id="dateDebut" type="date" th:field="*{dateDebut}" required>
+
+        <label for="dateFin">Date de fin (optionnel)</label>
+        <input id="dateFin" type="date" th:field="*{dateFin}">
+
+        <label for="statut">Statut</label>
+        <select id="statut" th:field="*{statut}" required>
+            <option value="Actif">Actif</option>
+            <option value="Résilié">Résilié</option>
+            <option value="Terminé">Terminé</option>
+        </select>
+
+        <label for="depotGarantie">Dépôt de garantie (€)</label>
+        <input id="depotGarantie" type="number" step="0.01" th:field="*{depotGarantie}" required>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a class="back-link" th:href="@{/baux}">← Retour à la liste</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

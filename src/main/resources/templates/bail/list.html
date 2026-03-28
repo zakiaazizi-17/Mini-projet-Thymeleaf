@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des baux</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; }
+        .container { width: 95%; margin: 30px auto; }
+        h2 { color: #1e3a8a; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { background: #2563eb; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; }
+        .btn:hover { background: #1d4ed8; }
+        .filter-box { background: white; padding: 16px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+        .filter-box input, .filter-box select, .filter-box button { padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; margin-right: 8px; }
+        .filter-box button { background: #0f172a; color: white; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #e5e7eb; }
+        th { background: #1e3a8a; color: white; }
+        tr:hover { background: #f9fafb; }
+        .action { text-decoration: none; font-weight: bold; margin: 0 6px; }
+        .edit { color: #2563eb; }
+        .delete { color: #dc2626; }
+        .actif { color: #10b981; font-weight: bold; }
+        .resilie { color: #ef4444; font-weight: bold; }
+        .back-link { display: inline-block; margin-top: 18px; text-decoration: none; color: #1e3a8a; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <div class="top-bar">
+        <h2>Liste des baux</h2>
+        <a class="btn" th:href="@{/baux/new}">+ Ajouter un bail</a>
+    </div>
+
+    <div class="filter-box">
+        <form th:action="@{/baux}" method="get">
+            <select name="statut">
+                <option value="">-- Statut --</option>
+                <option value="Actif" th:selected="${statut == 'Actif'}">Actif</option>
+                <option value="Résilié" th:selected="${statut == 'Résilié'}">Résilié</option>
+                <option value="Terminé" th:selected="${statut == 'Terminé'}">Terminé</option>
+            </select>
+            <input type="date" name="debut" placeholder="Date début" th:value="${debut}">
+            <input type="date" name="fin" placeholder="Date fin" th:value="${fin}">
+            <button type="submit">Filtrer</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Bien</th>
+            <th>Locataire</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Dépôt garantie</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bail : ${baux}">
+            <td th:text="${bail.id}"></td>
+            <td th:text="${bail.bien.reference + ' - ' + bail.bien.ville}"></td>
+            <td th:text="${bail.locataire.nom}"></td>
+            <td th:text="${bail.dateDebut}"></td>
+            <td th:text="${bail.dateFin != null ? bail.dateFin : 'En cours'}"></td>
+            <td th:text="${#numbers.formatDecimal(bail.depotGarantie, 0, 'COMMA', 2, 'POINT')} + ' €'"></td>
+            <td>
+                <span th:if="${bail.statut == 'Actif'}" class="actif">Actif</span>
+                <span th:if="${bail.statut == 'Résilié'}" class="resilie">Résilié</span>
+                <span th:if="${bail.statut == 'Terminé'}" th:text="${bail.statut}"></span>
+            </td>
+            <td>
+                <a class="action edit" th:href="@{/baux/edit/{id}(id=${bail.id})}">Modifier</a>
+                <a class="action delete"
+                   th:href="@{/baux/delete/{id}(id=${bail.id})}"
+                   onclick="return confirm('Voulez-vous vraiment supprimer ce bail ?')">
+                    Supprimer
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a class="back-link" th:href="@{/}">← Retour à l'accueil</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

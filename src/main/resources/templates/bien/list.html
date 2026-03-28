@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des biens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F5F3EF;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-header h2 {
+            color: #0B3B3F;
+            font-size: 32px;
+            font-weight: 700;
+            border-left: 5px solid #F4D03F;
+            padding-left: 20px;
+        }
+
+        .btn-add {
+            background: #1D7A6E;
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            background: #0B3B3F;
+            transform: scale(1.03);
+        }
+
+        .filter-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #E8E6E3;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5D6D6E;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #E8E6E3;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: #F4D03F;
+        }
+
+        .btn-filter {
+            background: #F4D03F;
+            color: #0B3B3F;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-filter:hover {
+            background: #E67E22;
+            color: white;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0B3B3F;
+            color: white;
+            padding: 18px 15px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #F0EDE8;
+            color: #2C3E40;
+        }
+
+        tr:hover {
+            background: #FEF9E6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-dispo {
+            background: #E8F5E9;
+            color: #1D7A6E;
+        }
+
+        .badge-loue {
+            background: #FEF5E7;
+            color: #E67E22;
+        }
+
+        .action-link {
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 5px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .edit-link {
+            background: #F4D03F;
+            color: #0B3B3F;
+        }
+
+        .edit-link:hover {
+            background: #E67E22;
+            color: white;
+        }
+
+        .delete-link {
+            background: #E8E6E3;
+            color: #C0392B;
+        }
+
+        .delete-link:hover {
+            background: #C0392B;
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #1D7A6E;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #F4D03F;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+    <div class="page-header">
+        <h2>📍 Catalogue des biens</h2>
+        <a class="btn-add" th:href="@{/biens/new}">➕ Nouveau bien</a>
+    </div>
+
+    <div class="filter-card">
+        <form th:action="@{/biens}" method="get" class="filter-form">
+            <div class="filter-group">
+                <label>📍 VILLE</label>
+                <input type="text" name="ville" placeholder="Rechercher..." th:value="${ville}">
+            </div>
+            <div class="filter-group">
+                <label>🏷️ TYPE</label>
+                <input type="text" name="type" placeholder="Appartement, Maison..." th:value="${type}">
+            </div>
+            <div class="filter-group">
+                <label>📌 STATUT</label>
+                <select name="disponible">
+                    <option value="">Tous</option>
+                    <option value="true" th:selected="${disponible == true}">Disponible</option>
+                    <option value="false" th:selected="${disponible == false}">Loué</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button type="submit" class="btn-filter">🔍 APPLIQUER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Référence</th>
+                <th>Ville</th>
+                <th>Type</th>
+                <th>Loyer</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bien : ${biens}">
+                <td th:text="${bien.id}"></td>
+                <td><strong th:text="${bien.reference}"></strong></td>
+                <td th:text="${bien.ville}"></td>
+                <td th:text="${bien.type}"></td>
+                <td th:text="${#numbers.formatDecimal(bien.loyerMensuel, 0, 'COMMA', 2, 'POINT')} + ' €'"></td>
+                <td>
+                    <span th:if="${bien.disponible}" class="badge badge-dispo">✓ DISPONIBLE</span>
+                    <span th:unless="${bien.disponible}" class="badge badge-loue">🔒 LOUÉ</span>
+                </td>
+                <td>
+                    <a class="action-link edit-link" th:href="@{/biens/edit/{id}(id=${bien.id})}">✏️ Modifier</a>
+                    <a class="action-link delete-link"
+                       th:href="@{/biens/delete/{id}(id=${bien.id})}"
+                       onclick="return confirm('Confirmer la suppression ?')">
+                        🗑️ Supprimer
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a class="back-link" th:href="@{/}">← Retour à l'accueil</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
